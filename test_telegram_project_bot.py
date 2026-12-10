@@ -16,7 +16,8 @@ class ProjectLookupTests(unittest.TestCase):
         self.assertEqual(len(self.projects), 263)
         self.assertEqual(self.columns[0], "Sitename")
         self.assertEqual(self.columns[-1], "Note")
-        self.assertEqual(len(self.columns), 14)
+        self.assertEqual(len(self.columns), 15)
+        self.assertIn("Lap CWDM?", self.columns)
 
     def test_search_is_case_insensitive_for_sitecode_and_sitename(self) -> None:
         self.assertEqual(bot.find_matches(self.projects, "nanlth01"), [0])
@@ -40,6 +41,7 @@ class ProjectLookupTests(unittest.TestCase):
         details = bot.format_project(self.projects[0], self.columns)
         for column in self.columns:
             self.assertIn(f"{column}:", details)
+        self.assertIn("Lap CWDM?: Khong", details)
 
     def test_message_splitting_respects_telegram_limit_without_losing_text(self) -> None:
         text = "a" * 3900 + "\n" + "b" * 300
